@@ -2807,6 +2807,9 @@ local specialModList = {
 	["defend with (%d+)%% of armour"] = function(num) return {
 		mod("ArmourDefense", "MAX", num - 100),
 	} end,
+	["defend with (%d+)%% of armour against hits from enemies that are further than (%d+)m away"] = function(num, _, distance) return {
+		mod("ArmourDefense", "MAX", num - 100, { type = "MultiplierThreshold", var = "enemyDistance", threshold = tonumber(distance) * 10 }),
+	} end,
 	["defend with (%d+)%% of armour during effect"] = function(num) return {
 		mod("ArmourDefense", "MAX", num - 100),
 	} end,
