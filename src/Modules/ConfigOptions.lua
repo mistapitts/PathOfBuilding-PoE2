@@ -1781,6 +1781,9 @@ Huge sets the radius to 11.
 		enemyModList:NewMod("CannotEvade", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 		enemyModList:NewMod("Condition:StunnedRecently", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 	end },
+	{ var = "conditionEnemyHighAlert", type = "check", label = "Is the enemy on High Alert?", ifEnemyCond = "HighAlert", tooltip = "Enemies in the vicinity gain High Alert for 8 seconds when you enter Stealth.", apply = function(val, modList, enemyModList)
+		enemyModList:NewMod("Condition:HighAlert", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+	end },
 	{ var = "conditionEnemyTaunted", type = "check", label = "Is the enemy Taunted?", ifEnemyCond = "Taunted", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:Taunted", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 	end },
