@@ -313,9 +313,6 @@ statMap = {
 	["jagged_ground_effect_+%"] = {
 		mod("Damage", "MORE", nil, 0, 0),
 	},
-	["active_skill_base_tertiary_area_of_effect_radius"] = {
-		skill("radius", nil),
-	},
 },
 #baseMod skill("showAverage", true)
 #baseMod skill("hitRateLimitedByDetonation", true)
