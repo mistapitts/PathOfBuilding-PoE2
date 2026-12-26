@@ -1781,6 +1781,12 @@ Huge sets the radius to 11.
 		enemyModList:NewMod("CannotEvade", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 		enemyModList:NewMod("Condition:StunnedRecently", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 	end },
+	{ var = "conditionEnemyUndead", type = "check", label = "Is the enemy Undead?", ifEnemyCond = "Undead", apply = function(val, modList, enemyModList)
+		enemyModList:NewMod("Condition:Undead", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+	end },
+	{ var = "conditionEnemyDemon", type = "check", label = "Is the enemy a Demon?", ifEnemyCond = "Demon", apply = function(val, modList, enemyModList)
+		enemyModList:NewMod("Condition:Demon", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+	end },
 	{ var = "conditionEnemyTaunted", type = "check", label = "Is the enemy Taunted?", ifEnemyCond = "Taunted", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:Taunted", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 	end },
