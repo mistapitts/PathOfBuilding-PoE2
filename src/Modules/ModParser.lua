@@ -5411,6 +5411,11 @@ local specialModList = {
 	["armour is increased by uncapped fire resistance"] = { flag( "ArmourIncreasedByUncappedFireRes") },
 	["armour is increased by overcapped fire resistance"] = { flag( "ArmourIncreasedByOvercappedFireRes") },
 	["minion life is increased by t?h?e?i?r? ?overcapped fire resistance"] = { mod("MinionModifier", "LIST", { mod = mod("Life", "INC", 1, { type = "PerStat", stat = "FireResistOverCap", div = 1 }) }) },
+	["%+(%d+)%% to maximum resistances of each elemental damage type you have been hit with recently"] = function(num) return {
+		mod("FireResistMax", "BASE", num, { type = "Condition", var = "HitByFireDamageRecently" }),
+		mod("ColdResistMax", "BASE", num, { type = "Condition", var = "HitByColdDamageRecently" }),
+		mod("LightningResistMax", "BASE", num, { type = "Condition", var = "HitByLightningDamageRecently" }),
+	} end,
 	["(%d+)%% to maximum fire resistance for each (%d+)%% uncapped fire resistance"] = function(num, _, percent) return { mod("FireResistMax", "BASE", num, { type = "PerStat", stat = "FireResistTotal", div = tonumber(percent) }) } end,
 	["evasion rating is increased by uncapped cold resistance"] = { flag( "EvasionRatingIncreasedByUncappedColdRes") },
 	["evasion rating is increased by uncapped lightning resistance"] = { flag( "EvasionRatingIncreasedByUncappedLightningRes") },
