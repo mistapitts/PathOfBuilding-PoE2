@@ -1277,6 +1277,18 @@ Huge sets the radius to 11.
 	{ var = "conditionInfusionConsumedRecently", type = "check", label = "Infusion consumed recently?", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:InfusionConsumedRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "conditionCollectedRemnantRecently", type = "check", label = "Collected a Remnant Recently?", ifCond = "CollectedRemnantRecently", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:CollectedRemnantRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionCollectedFireInfusionInPast8Sec", type = "check", label = "Collected a ^xB97123Fire ^7Infusion in past 8 Seconds?", ifCond = "CollectedFireInfusionInPast8Sec", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:CollectedFireInfusionInPast8Sec", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionCollectedColdInfusionInPast8Sec", type = "check", label = "Collected a ^x3F6DB3Cold ^7Infusion in past 8 Seconds?", ifCond = "CollectedColdInfusionInPast8Sec", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:CollectedColdInfusionInPast8Sec", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionCollectedLightningInfusionInPast8Sec", type = "check", label = "Collected a ^xADAA47Light. ^7Infusion in past 8 Seconds?", ifCond = "CollectedLightningInfusionInPast8Sec", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:CollectedLightningInfusionInPast8Sec", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "conditionInDodgeRoll", type = "check", label = "Are you in dodge roll?", ifCond = "InDodgeRoll", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:InDodgeRoll", "FLAG", true, "Config", { type = "Condition", var = "Combat" }, { type = "Condition", var ="CannotDodgeRoll", neg = true })
 	end },
