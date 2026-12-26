@@ -1408,6 +1408,9 @@ local preFlagList = {
 	["^enemies (%a+) by you take "] = function(cond)
 		return { tag = { type = "Condition", var = cond:gsub("^%a", string.upper) }, applyToEnemy = true, modSuffix = "Taken" }
 	end,
+	["^enemies standing on (%a+) ground take "] = function(ground)
+		return { tag = { type = "Condition", var = "On"..firstToUpper(ground).."Ground" }, applyToEnemy = true, modSuffix = "Taken" }
+	end,
 	["^enemies (%a+) by "] = function(cond)
 		return { tag = { type = "Condition", var = cond:gsub("^%a", string.upper) }, applyToEnemy = true }
 	end,
