@@ -556,6 +556,7 @@ local modNameList = {
 	["parried debuff magnitude"] = "ParryDebuffMagnitude",
 	["parried debuff duration"] = "ParryDebuffDuration",
 	["parry range"] = { "ParryRangeNonProj", "ParryRangeProj" },
+	["parry hit area of effect"] = { "AreaOfEffect", tag = { type = "SkillName", skillName = "Parry" } },
 	-- Charges
 	["maximum power charge"] = "PowerChargesMax",
 	["maximum power charges"] = "PowerChargesMax",
